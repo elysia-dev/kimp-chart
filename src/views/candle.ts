@@ -12,7 +12,7 @@ ${chartStyles}
   </style>
 </head>
 <body>
-  <h1>Kimp Candle Chart (SwitchOne × Upbit)</h1>
+  <h1>Kimp Candle Chart (Bybit × Upbit)</h1>
 
   <div id="loading" class="loading">Loading candle data...</div>
 

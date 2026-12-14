@@ -1,5 +1,5 @@
 import { fetchUpbitUsdtMid } from "./upbit";
-import { fetchSwitchOneUsdKrw } from "./switchone";
+import { fetchBybitUsdKrw } from "./bybit";
 import { ingestTick } from "../ohlc";
 import { getKp } from "../../utils/kimp";
 
@@ -12,7 +12,7 @@ async function poll(): Promise<void> {
     return;
   }
 
-  const [usdtMid, usdKrw] = await Promise.all([fetchUpbitUsdtMid(), fetchSwitchOneUsdKrw()]);
+  const [usdtMid, usdKrw] = await Promise.all([fetchUpbitUsdtMid(), fetchBybitUsdKrw()]);
 
   if (usdtMid !== null && usdKrw !== null) {
     const kimp = getKp({ usdt: usdtMid, usdKrw });
@@ -21,7 +21,7 @@ async function poll(): Promise<void> {
     console.log(`[${now.toISOString()}] kimp: ${kimp.toFixed(4)}%`);
   } else {
     if (usdtMid === null) console.warn("upbit fetch returned null");
-    if (usdKrw === null) console.warn("switchone fetch returned null");
+    if (usdKrw === null) console.warn("bybit fetch returned null");
   }
 }
 

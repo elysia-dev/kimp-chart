@@ -26,17 +26,14 @@
     "dotenv": "^17.2.3",
     "esbuild": "^0.27.2",
     "express": "^5.1.0",
-    "jsonwebtoken": "^9.0.3",
     "lightweight-charts": "^5.1.0",
     "moment": "^2.30.1",
     "moment-timezone": "^0.6.0",
-    "uuid": "^13.0.0"
+    "playwright": "1.57.0"
   },
   "devDependencies": {
     "@types/express": "^5.0.5",
-    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^24.10.1",
-    "@types/uuid": "^11.0.0",
     "prisma": "^5.22.0",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"

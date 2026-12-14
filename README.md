@@ -4,7 +4,7 @@
 
 ## 목적
 
-SwitchOne API에서 USDT/KRW 및 USD/KRW 환율을 폴링하여 김프를 계산하고, lightweight-charts로 OHLC 캔들차트를 시각화합니다.
+Upbit의 USDT/KRW와 Bybit TradFi(USDKRW+)의 USD/KRW 환율을 폴링하여 김프를 계산하고, lightweight-charts로 OHLC 캔들차트를 시각화합니다.
 
 ## 실행 방법
 
@@ -12,12 +12,17 @@ SwitchOne API에서 USDT/KRW 및 USD/KRW 환율을 폴링하여 김프를 계산
 # 1) 의존성 설치
 pnpm install
 
-# 2) .env 파일에 DATABASE_URL + SwitchOne 자격증명 입력
+# 2) .env 파일에 DATABASE_URL 입력
 cp .env.example .env
 
-# 3) 개발 서버 기동
+# 3) Bybit 환율 스크래핑용 Chromium 설치
+pnpm exec playwright install chromium
+
+# 4) 개발 서버 기동
 pnpm dev
 ```
+
+Bybit 환율은 Playwright로 브라우저 창을 띄워 실시간 호가를 읽습니다(headless는 akamai에 차단됨). `SKIP_PLAYWRIGHT=true`로 REST API 방식을 쓸 수 있지만 값이 실시간으로 갱신되지 않습니다.
 
 ## 엔드포인트
 
