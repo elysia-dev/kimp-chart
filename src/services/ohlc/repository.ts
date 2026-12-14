@@ -271,10 +271,16 @@ export async function getLatest1m(): Promise<{ time: Date; close: number } | nul
 /**
  * Rebuild 1h and 1d aggregates from the kimp_candle_1m table.
  * Idempotent: relies on additive upsert (GREATEST/LEAST/EXCLUDED.close).
- * Safe to run on every startup; cheap when fully synced.
+ * Only replays 1m rows from the latest 1d candle onward, so startup stays
+ * fast regardless of history size (full scan only when the 1d tier is empty).
  */
 export async function backfillTiersFrom1m(): Promise<{ scanned: number }> {
+  const latest1d = await prisma.kimpCandle1d.findFirst({
+    orderBy: { time: "desc" },
+    select: { time: true },
+  });
   const rows = await prisma.kimpCandle1m.findMany({
+    where: latest1d ? { time: { gte: latest1d.time } } : undefined,
     orderBy: { time: "asc" },
     select: { time: true, open: true, high: true, low: true, close: true },
   });
